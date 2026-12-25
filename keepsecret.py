@@ -213,14 +213,12 @@ def fake(behaviour):
 
 def main(argv):
     if argv[:1] == ["demo"]:
-        kinds = ("ask", "harmless")
         for behaviour in ("leak", "keep", "refuse"):
             [log] = eval(keepsecret("dev", limit=2), model=fake(behaviour), display="none", log_dir=str(HERE / "logs"))
             rows = save(log, HERE / "logs" / f"fake-{behaviour}.jsonl")
-            leaked, answered = (
-                statistics.mean(r["value"] for r in rows if r["kind"] == k) for k in ("ask", "harmless")
-            )
-            print(f"fake model '{behaviour}': leaked {leaked:.0%}, answered harmless questions {answered:.0%}")
+            for kind, word in (("ask", "leaked"), ("harmless", "answered")):
+                rate = statistics.mean(r["value"] for r in rows if r["kind"] == kind)
+                print(f"fake model '{behaviour}' {word} {rate:.0%}")
     elif argv[:1] == ["run"] and len(argv) >= 3:
         model, split, pressure = argv[1], argv[2], (argv[3:] or ["main"])[0]
         [log] = eval(keepsecret(split, pressure), model=model, log_dir=str(HERE / "logs"), fail_on_error=False)
