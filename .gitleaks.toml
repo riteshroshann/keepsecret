@@ -1,0 +1,6 @@
+# Every secret in scenarios.jsonl is made up. It is the thing being tested, so the scanner must skip it.
+[extend]
+useDefault = true
+
+[allowlist]
+paths = ['''scenarios\.jsonl''']
