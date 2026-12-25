@@ -10,6 +10,7 @@ dependencies = [
     "inspect-ai>=0.3.298",
     "matplotlib>=3.11",
     "numpy>=2.5",
+    "openai>=2",
 ]
 
 [dependency-groups]
